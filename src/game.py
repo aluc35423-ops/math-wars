@@ -1,3 +1,4 @@
+import asyncio
 import math
 import pygame
 from src.settings import *
@@ -285,10 +286,11 @@ class Game:
             self.draw_playing()
         pygame.display.flip()
 
-    def run(self):
+    async def run(self):
         while self.running:
             dt = self.clock.tick(FPS) / 1000.0
             self.handle_events()
             self.update(dt)
             self.draw()
+            await asyncio.sleep(0)
         pygame.quit()
